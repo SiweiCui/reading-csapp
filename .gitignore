@@ -1,0 +1,10 @@
+# Python virtual environment (shared in parent directory)
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
