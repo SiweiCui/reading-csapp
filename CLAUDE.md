@@ -124,7 +124,7 @@ PYTHONIOENCODING=utf-8 ../.venv/Scripts/python ../tools/xxx.py ...
 
 #### Q&A
 
-如果用户还没有提出问题，这一部分先留作空白。
+在整理 Q&A 时，需要将 Q&A 整理到问题所对应的内容的附近。
 
 > **Q:** <问题>
 >
