@@ -8,36 +8,10 @@
 
 | 工具 | 路径/版本 |
 |------|-----------|
-| Python | `C:\Program Files\Python313\python.exe` (3.13) |
-| uv | `C:\Users\cuisiwei\AppData\Roaming\Python\Python313\Scripts\uv.exe` |
-| 虚拟环境 | `../.venv/`（uv 管理，父目录共享，所有阅读项目复用） |
-| PDF 库 | `pypdf`（非 PyPDF2，后者中文字体支持差） |
-| PDF 工具 | `../tools/`（父目录共享，从 `~/.claude/tools/pdf-tools/` 复制） |
-
-### 环境初始化命令
-
-> 虚拟环境和工具位于父目录 `../`（`C:\Users\cuisiwei\Desktop\阅读\`），所有阅读项目共享。只需初始化一次。
-
-```bash
-# 设置 PATH 以使用 uv
-export PATH="$PATH:/c/Users/cuisiwei/AppData/Roaming/Python/Python313/Scripts"
-
-# 安装依赖（仅首次，在父目录下执行）
-cd "C:/Users/cuisiwei/Desktop/阅读/"
-uv venv --python 3       # 如 ../.venv 不存在
-uv pip install pypdf     # 基础依赖（必装）
-uv pip install pytesseract pdf2image Pillow  # OCR 依赖（按需，本书不需要）
-
-# 工具脚本不存在时
-cp -r ~/.claude/tools/pdf-tools/ ../tools/
-```
-
-### 解决编码问题
-
-Git Bash 终端默认 GBK 编码，运行工具时需设置：
-```bash
-PYTHONIOENCODING=utf-8 ../.venv/Scripts/python ../tools/xxx.py ...
-```
+| Python | `/mnt/shared-storage-user/cuisiwei/miniconda3/bin/python` (3.13) |
+| 虚拟环境 | 不创建；使用现有 Miniconda 环境 |
+| PDF 库 | `pypdf`（已安装） |
+| PDF 工具 | `../tools/`（reading 目录共享，使用 `pypdf`） |
 
 ## PDF 信息
 
@@ -85,7 +59,7 @@ PYTHONIOENCODING=utf-8 ../.venv/Scripts/python ../tools/xxx.py ...
 
 ## 工具速查
 
-所有工具运行前缀：`PYTHONIOENCODING=utf-8 ../.venv/Scripts/python ../tools/`
+所有工具运行前缀：`PYTHONIOENCODING=utf-8 /mnt/shared-storage-user/cuisiwei/miniconda3/bin/python ../tools/`
 
 | 工具 | 用途 | 示例 |
 |------|------|------|
@@ -102,8 +76,16 @@ PYTHONIOENCODING=utf-8 ../.venv/Scripts/python ../tools/xxx.py ...
 2. **运行对应工具提取内容**：
    - 整章 → `read_section.py`（用章节号匹配）
    - 单页/页码范围 → `read_page.py`
-3. **用中文总结内容**：核心概念、关键公式（LaTeX `$...$`）、重要结论用 `>` 引用块. 注意，对于阅读过程中理解起来可能有困难的概念、技术，以及重要的知识点，需要讲的更详细一些，举一些具体的例子（如代入具体运行情境的数值）或者列出一些类比，来帮助用户理解。如果有技术发展历史相关的内容，也需要记录，用户对此感兴趣。
+3. **用中文总结内容**
+
+- 核心概念、关键公式（LaTeX `$...$`）、重要结论用 `>` 引用块. 
+- 注意，对于阅读过程中理解起来可能有困难的概念、技术，以及重要的知识点，需要讲的更详细一些，举一些具体的例子（如代入具体运行情境的数值）或者列出一些类比，来帮助用户理解。
+- 如果有技术发展历史相关的内容，也需要记录，用户对此感兴趣。
+
 4. **写入笔记**：命名为 `ChapterXX.md`，格式见下方
+- 写入时，在笔记的开头写上本次所记录内容的概要，讲解的逻辑链条，关键技术以及对其的客观评价，以及本次所记录内容在整本书中的角色和位置。最后再加一个高度凝练的一句话总结。
+- 必要时，需要生成图片以讲述概念或者举例子。
+
 5. **询问记录**：总结完毕后询问用户是否需要记录到笔记中
 
 ## 笔记格式
